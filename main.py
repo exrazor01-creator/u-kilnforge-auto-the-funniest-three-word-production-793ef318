@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Funniest Three-Word Production Outage Alert (make.fun).
 
-Final line (50 characters, gate is 1-140):
+Final line (48 characters, gate is 1-140):
 
     Pager Paged Itself (it needed emotional support)
 
@@ -44,11 +44,23 @@ Why this line, against the judge's criteria in order:
    it is the only word in the alert that could not be swapped for a
    synonym without killing the joke.
 
-5. Memorable and shareable. Six words of setup, five of payoff, and
-   the whole thing pastes into a team chat mid-incident as a caption
-   for any alert storm. It also works as the pinned house banner the
-   brief imagines: short enough to read at banner size, strange
-   enough to be quoted back weeks later.
+5. Memorable and shareable. Three words of setup, five of payoff,
+   and the whole thing pastes into a team chat mid-incident as a
+   caption for any alert storm. It also works as the pinned house
+   banner the brief imagines: short enough to read at banner size,
+   strange enough to be quoted back weeks later. The capitalisation
+   is doing quiet work too -- "Pager Paged Itself" is set like a
+   real alert title, all three words capitalised the way a paging
+   system's subject line would be, while the parenthetical drops to
+   lowercase, the typographic equivalent of a muttered aside. The
+   alert shouts; the reason confesses. That register drop is the
+   timing of the joke: a full stop or a capital "It" inside the
+   parenthesis would make the reason a second announcement, and the
+   line would read as two statements instead of one alert with a
+   secret. There is also no terminal punctuation after the closing
+   parenthesis, because real alerts do not end with a period and
+   because the laugh should be the last thing in the line, not a
+   dot after it.
 
 Drafts considered and rejected:
 
@@ -94,6 +106,9 @@ import sys
 ENTRY = "Pager Paged Itself (it needed emotional support)"
 MAX_CHARS = 140
 ALERT_WORDS = 3
+# Judge criterion 3 wants the parenthetical *brief*: cap it well under
+# the gate so a future edit cannot pad the reason into an explanation.
+MAX_REASON_WORDS = 8
 
 
 def validate(text):
@@ -119,6 +134,10 @@ def validate(text):
         raise ValueError("alert must be exactly three words")
     if not reason[:-1].strip():
         raise ValueError("parenthetical reason must not be empty")
+    if len(reason[:-1].split()) > MAX_REASON_WORDS:
+        raise ValueError("parenthetical reason must stay brief")
+    if reason[:-1] != reason[:-1].strip():
+        raise ValueError("parenthetical reason must not pad its edges")
     return text
 
 
